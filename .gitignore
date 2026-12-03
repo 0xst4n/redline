@@ -1,0 +1,6 @@
+/target
+/redline.exe
+/redline
+/config.toml
+**/*.rs.bk
+*.pdb

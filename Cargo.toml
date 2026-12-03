@@ -1,0 +1,29 @@
+[package]
+name = "redline"
+version = "0.1.0"
+edition = "2021"
+description = "One-shot, model-agnostic source code review harness for vulnerability discovery"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+console = "0.15"
+dirs = "5"
+futures = "0.3"
+ignore = "0.4"
+indicatif = "0.17"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
